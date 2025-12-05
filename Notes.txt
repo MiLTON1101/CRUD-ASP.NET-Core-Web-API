@@ -1,0 +1,75 @@
+﻿✅ Fix 1 — Use the CORRECT console
+
+You are using Package Manager Console, but your command is for dotnet CLI.
+
+❌ Wrong console:
+PM> dotnet ef migrations add InitialDatabase
+
+✔ Correct console:
+Use Developer PowerShell or Terminal, NOT Package Manager Console.
+
+In Visual Studio:
+
+View → Terminal → PowerShell or CMD
+Then run:
+
+dotnet ef migrations add InitialDatabase
+
+✅ Fix 2 — Install EF Core Tools
+
+Run this in PowerShell/Terminal:
+
+dotnet tool install --global dotnet-ef
+
+
+If already installed, update it:
+
+dotnet tool update --global dotnet-ef
+
+✅ Fix 3 — Use Package Manager Console version (if you want)
+
+If you want to use Package Manager Console, the command is different:
+
+✔ PMC version:
+
+Add-Migration InitialDatabase
+
+
+NOT dotnet ef ...
+
+And to apply migration:
+
+Update-Database
+
+⭐ Summary
+Console Type	Correct Command
+Package Manager Console	Add-Migration InitialDatabase
+Terminal / CMD / PowerShell	dotnet ef migrations add InitialDatabase
+
+
+
+===========================================================================================================================
+
+Alternative — use Visual Studio Package Manager Console (no global tool needed)
+
+If global tool install fails, you can still create and apply migrations inside Visual Studio using the Package Manager Console (PMC).
+
+In Visual Studio:
+
+Tools → NuGet Package Manager → Package Manager Console
+
+Set Default project dropdown to your EF Core project (StudentsDatabase).
+
+Then run:
+
+# add EF Core tools package to the project (if not already)
+Install-Package Microsoft.EntityFrameworkCore.Tools
+
+# create migration (PMC command)
+Add-Migration InitialDatabase
+
+# apply migration to DB
+Update-Database
+
+
+Add-Migration / Update-Database are PMC cmdlets and do not require dotnet-ef global tool.
